@@ -4009,7 +4009,7 @@
         }
         const sensX = e.pointerType === 'touch' ? 0.0052 : 0.0042;
         const sensY = e.pointerType === 'touch' ? 0.0042 : 0.0036;
-        yaw += dx * sensX;
+        yaw += (e.pointerType === 'touch' ? -1 : 1) * dx * sensX;
         pitch = Math.max(-1.25, Math.min(1.25, pitch + dy * sensY));
         prevPointerX = e.clientX;
         prevPointerY = e.clientY;
